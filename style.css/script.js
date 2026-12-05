@@ -110,6 +110,12 @@ async function searchWeather() {
 
         const forecastData = await forecastResponse.json();
 
+
+if (!forecastData.daily || !forecastData.daily.time) {
+    throw new Error("Forecast data is missing.");
+}
+
+
         // Step 5: Display forecast cards
         const icons = {
             0: "☀️", 1: "🌤️", 2: "⛅", 3: "☁️",
