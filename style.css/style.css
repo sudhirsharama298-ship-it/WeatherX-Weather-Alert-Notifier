@@ -719,3 +719,82 @@ footer small {
         padding: 20px 13px !important;
     }
 }
+
+
+/* WEATHER FORECAST PREMIUM BOX */
+
+.forecast-panel {
+    display: block !important;
+    width: 100%;
+    margin-top: 35px !important;
+    padding: 30px !important;
+    background: linear-gradient(135deg, #172d4b, #0b1425) !important;
+    border: 2px solid #438cff !important;
+    border-radius: 24px !important;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.45) !important;
+    box-sizing: border-box;
+}
+
+.forecast-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.forecast-tag {
+    display: inline-block;
+    color: #80baff;
+    background: #438cff20;
+    border: 1px solid #438cff60;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.forecast-heading h2 {
+    color: white;
+    font-size: 28px;
+    margin: 15px 0 8px;
+}
+
+.forecast-heading p {
+    color: #b5c5dc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.forecast-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.forecast-info span {
+    color: #c8ddf8;
+    background: #ffffff10;
+    border: 1px solid #ffffff25;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.forecast-footer {
+    text-align: center;
+    color: #8fa6c5;
+    font-size: 11px;
+    border-top: 1px solid #ffffff20;
+    padding-top: 18px;
+    margin-top: 22px;
+}
+
+@media(max-width:600px) {
+    .forecast-panel {
+        padding: 20px 12px !important;
+    }
+
+    .forecast-heading h2 {
+        font-size: 23px;
+    }
+}
