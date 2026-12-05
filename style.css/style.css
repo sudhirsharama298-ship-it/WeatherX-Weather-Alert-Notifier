@@ -798,3 +798,12 @@ footer small {
         font-size: 23px;
     }
 }
+
+.forecast-box {
+    width: 90%;
+    margin: 25px auto;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 25px;
+    box-sizing: border-box;
+}
