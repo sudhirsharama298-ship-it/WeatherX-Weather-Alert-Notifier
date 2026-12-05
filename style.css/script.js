@@ -153,4 +153,15 @@ if (!forecastData.daily || !forecastData.daily.time) {
         searchBtn.textContent = "Search";
     }
 }
+
+
+// Button click
+searchBtn.addEventListener("click", searchWeather);
+
+// Press Enter to search
+cityInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchWeather();
+    }
+});
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
