@@ -73,13 +73,30 @@
         </div>
     </div>
 
-    <div id="fiveDayForecast" style="margin-top:30px;">
-      <h2>5-Day Weather Outlook</h2>
-<p>Your upcoming weather at a glance.</p>
-        <div id="forecastCards"
-             style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;">
-        </div>
+    
+<div id="fiveDayForecast" class="forecast-panel">
+    <div class="forecast-heading">
+        <span class="forecast-tag">✦ WEATHER PREDICTION</span>
+        <h2>5-Day Weather Forecast</h2>
+        <p>Plan ahead with a clear view of upcoming weather conditions, daily temperatures and atmospheric changes.</p>
     </div>
+
+    <div class="forecast-info">
+        <span>📅 5 DAYS</span>
+        <span>🌤️ DAILY UPDATES</span>
+        <span>📍 CITY FORECAST</span>
+    </div>
+
+    <div id="forecastCards"
+         style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;">
+    </div>
+
+    <div class="forecast-footer">
+        Weather insights powered by Open-Meteo API
+    </div>
+</div>
+
+
 </section>
 
 <section class="features" id="features">
