@@ -680,3 +680,42 @@ footer small {
         font-size: 12px;
     }
 }
+
+
+
+/* 5 DAY FORECAST BOX ONLY */
+
+#fiveDayForecast {
+    margin-top: 35px !important;
+    padding: 28px 22px !important;
+    background: linear-gradient(145deg, #172d4b, #0c1729) !important;
+    border: 1px solid #438cff70 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 15px 45px #0007, 0 0 25px #438cff15 !important;
+    overflow: hidden;
+}
+
+#fiveDayForecast h2 {
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+#fiveDayForecast > p {
+    color: #b4c5dc;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+#forecastCards > div {
+    border: 1px solid #ffffff25 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 8px 20px #0004;
+}
+
+@media (max-width: 600px) {
+    #fiveDayForecast {
+        padding: 20px 13px !important;
+    }
+}
