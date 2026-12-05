@@ -622,3 +622,61 @@ footer small {
         gap: 7px;
     }
 }
+
+
+.forecast-heading {
+    text-align: center;
+    margin: 0 auto 28px;
+}
+
+.forecast-tag {
+    display: inline-block;
+    padding: 7px 14px;
+    background: #438cff20;
+    border: 1px solid #438cff55;
+    border-radius: 30px;
+    color: #79b7ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.forecast-heading h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 16px 0 10px;
+    background: linear-gradient(90deg, #ffffff, #83baff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.forecast-heading p {
+    max-width: 540px;
+    margin: auto;
+    color: #aabbd2;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.forecast-panel {
+    padding: 35px 25px;
+    border: 1px solid #438cff55;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #172b47, #0c1525);
+    box-shadow: 0 20px 55px #0006;
+}
+
+@media(max-width:600px) {
+    .forecast-panel {
+        padding: 25px 14px;
+    }
+
+    .forecast-heading h2 {
+        font-size: 25px;
+    }
+
+    .forecast-heading p {
+        font-size: 12px;
+    }
+}
