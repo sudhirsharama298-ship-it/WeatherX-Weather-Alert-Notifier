@@ -2,36 +2,52 @@
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
 const weatherResult = document.getElementById("weatherResult");
+const forecastCards = document.getElementById("forecastCards");
 
+// Weather condition descriptions
 function getWeatherDescription(code) {
     const conditions = {
-            0: "Clear Sky ☀️",
-                    1: "Mainly Clear 🌤️",
-                            2: "Partly Cloudy ⛅",
-                                    3: "Cloudy ☁️",
-                                            45: "Foggy 🌫️",
-                                                    48: "Foggy 🌫️",
-                                                            51: "Light Drizzle 🌦️",
-                                                                    53: "Drizzle 🌦️",
-                                                                            55: "Heavy Drizzle 🌧️",
-                                                                                    61: "Light Rain 🌧️",
-                                                                                            63: "Moderate Rain 🌧️",
-                                                                                                    65: "Heavy Rain 🌧️",
-                                                                                                            71: "Light Snow ❄️",
-                                                                                                                    73: "Snowfall ❄️",
-                                                                                                                            75: "Heavy Snow ❄️",
-                                                                                                                                    80: "Rain Showers 🌦️",
-                                                                                                                                            81: "Rain Showers 🌧️",
-                                                                                                                                                    82: "Heavy Rain Showers 🌧️",
-                                                                                                                                                            95: "Thunderstorm ⛈️",
-                                                                                                                                                                    96: "Thunderstorm with Hail ⛈️",
-                                                                                                                                                                            99: "Heavy Thunderstorm ⛈️"
-                                                                                                                                                                                };
+        0: "Clear Sky ☀️",
+        1: "Mainly Clear 🌤️",
+        2: "Partly Cloudy ⛅",
+        3: "Cloudy ☁️",
+        45: "Foggy 🌫️",
+        48: "Foggy 🌫️",
+        51: "Light Drizzle 🌦️",
+        53: "Drizzle 🌦️",
+        55: "Heavy Drizzle 🌧️",
+        61: "Light Rain 🌧️",
+        63: "Moderate Rain 🌧️",
+        65: "Heavy Rain 🌧️",
+        71: "Light Snow ❄️",
+        73: "Snowfall ❄️",
+        75: "Heavy Snow ❄️",
+        80: "Rain Showers 🌦️",
+        81: "Rain Showers 🌧️",
+        82: "Heavy Rain Showers 🌧️",
+        95: "Thunderstorm ⛈️",
+        96: "Thunderstorm with Hail ⛈️",
+        99: "Heavy Thunderstorm ⛈️"
+    };
 
-                                                                                                                                                                                    return conditions[code] || "Weather information unavailable";
-                                                                                                                                                                                    }
+    return conditions[code] || "Weather information unavailable";
+}
 
+// Weather icons
+function getWeatherIcon(code) {
+    if (code === 0) return "☀️";
+    if (code === 1) return "🌤️";
+    if (code === 2) return "⛅";
+    if (code === 3) return "☁️";
+    if (code === 45 || code === 48) return "🌫️";
+    if (code >= 51 && code <= 67) return "🌧️";
+    if (code >= 71 && code <= 77) return "❄️";
+    if (code >= 80 && code <= 82) return "🌦️";
+    if (code >= 95) return "⛈️";
+    return "🌡️";
+}
 
+// Main weather search function
 async function searchWeather() {
     const city = cityInput.value.trim();
 
@@ -42,9 +58,9 @@ async function searchWeather() {
 
     searchBtn.disabled = true;
     searchBtn.textContent = "Loading...";
-    weatherResult.textContent = "Getting weather data...";
 
-    const forecastCards = document.getElementById("forecastCards");
+    weatherResult.innerHTML = "<p>Getting weather information...</p>";
+    forecastCards.innerHTML = "<p>Loading forecast...</p>";
 
     try {
         // Step 1: Find city coordinates
@@ -54,20 +70,20 @@ async function searchWeather() {
         const geoResponse = await fetch(geoURL);
 
         if (!geoResponse.ok) {
-            throw new Error("Could not find city.");
+            throw new Error("City search failed. Please try again.");
         }
 
         const geoData = await geoResponse.json();
 
         if (!geoData.results || geoData.results.length === 0) {
-            throw new Error("City not found. Please check the spelling.");
+            throw new Error("City not found. Check the spelling.");
         }
 
         const place = geoData.results[0];
 
-        // Step 2: Get current weather
+        // Step 2: Get current weather and daily forecast together
         const weatherURL =
-            `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&timezone=auto`;
+            `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto`;
 
         const weatherResponse = await fetch(weatherURL);
 
@@ -75,10 +91,15 @@ async function searchWeather() {
             throw new Error("Weather data could not be loaded.");
         }
 
-        const weatherData = await weatherResponse.json();
-        const current = weatherData.current;
+        const data = await weatherResponse.json();
 
-        // Step 3: Show current weather
+        if (!data.current || !data.daily || !data.daily.time) {
+            throw new Error("Weather information is incomplete.");
+        }
+
+        const current = data.current;
+
+        // Step 3: Display current weather
         weatherResult.innerHTML = `
             <div class="weather-card">
                 <h2>${place.name}, ${place.country}</h2>
@@ -96,72 +117,58 @@ async function searchWeather() {
             </div>
         `;
 
-        // Step 4: Get 5-day forecast
-        forecastCards.innerHTML = "<p>Loading forecast...</p>";
-
-        const forecastURL =
-            `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto`;
-
-        const forecastResponse = await fetch(forecastURL);
-
-        if (!forecastResponse.ok) {
-            throw new Error("Forecast could not be loaded.");
-        }
-
-        const forecastData = await forecastResponse.json();
-
-
-if (!forecastData.daily || !forecastData.daily.time) {
-    throw new Error("Forecast data is missing.");
-}
-
-
-        // Step 5: Display forecast cards
-        const icons = {
-            0: "☀️", 1: "🌤️", 2: "⛅", 3: "☁️",
-            45: "🌫️", 48: "🌫️",
-            51: "🌦️", 53: "🌦️", 55: "🌧️",
-            61: "🌧️", 63: "🌧️", 65: "🌧️",
-            71: "🌨️", 73: "❄️", 75: "❄️",
-            80: "🌦️", 81: "🌧️", 82: "🌧️",
-            95: "⛈️", 96: "⛈️", 99: "⛈️"
-        };
-
-        forecastCards.innerHTML = forecastData.daily.time.map((date, i) => {
+        // Step 4: Display five-day forecast
+        forecastCards.innerHTML = data.daily.time.map((date, i) => {
             const day = new Date(date + "T00:00:00")
-                .toLocaleDateString("en-IN", { weekday: "short" });
+                .toLocaleDateString("en-IN", {
+                    weekday: "short",
+                    day: "numeric",
+                    month: "short"
+                });
 
-            const code = forecastData.daily.weather_code[i];
+            const code = data.daily.weather_code[i];
 
             return `
-                <div style="background:#26364b; padding:18px 10px; border-radius:12px; color:white;">
+                <div style="
+                    background:#26364b;
+                    padding:18px 10px;
+                    border-radius:12px;
+                    color:white;
+                    text-align:center;
+                ">
                     <h3>${day}</h3>
-                    <div style="font-size:30px;">${icons[code] || "🌡️"}</div>
+                    <div style="font-size:30px;">
+                        ${getWeatherIcon(code)}
+                    </div>
                     <p>${getWeatherDescription(code)}</p>
-                    <p>Max: ${forecastData.daily.temperature_2m_max[i]}°C</p>
-                    <p>Min: ${forecastData.daily.temperature_2m_min[i]}°C</p>
+                    <p>Max: ${data.daily.temperature_2m_max[i]}°C</p>
+                    <p>Min: ${data.daily.temperature_2m_min[i]}°C</p>
                 </div>
             `;
         }).join("");
 
     } catch (error) {
-        weatherResult.textContent = error.message;
-        forecastCards.innerHTML = "<p>Forecast unavailable. Try again.</p>";
+        weatherResult.innerHTML = `
+            <p style="color:#ff7777;">
+                ${error.message}
+            </p>
+        `;
+
+        forecastCards.innerHTML =
+            "<p>Forecast unavailable. Please try again.</p>";
 
     } finally {
         searchBtn.disabled = false;
-        searchBtn.textContent = "Search";
+        searchBtn.textContent = "Search Weather";
     }
 }
 
-
-// Button click
+// Search button event
 searchBtn.addEventListener("click", searchWeather);
 
-// Press Enter to search
+// Enter key event
 cityInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         searchWeather();
     }
 });
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
