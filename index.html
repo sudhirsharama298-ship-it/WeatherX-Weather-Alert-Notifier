@@ -159,6 +159,95 @@
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             <script src="style.css/script.js"></script>
 
+
+<section id="fiveDayForecast" style="padding:40px 20px; text-align:center; color:white;">
+  <h2>5-Day Weather Forecast</h2>
+  <p>Check the weather for the next five days</p>
+
+  <div style="margin:20px 0;">
+    <input id="forecastCity" type="text"
+      placeholder="Enter city name"
+      style="padding:12px; border-radius:8px; border:0; max-width:220px;">
+    <button onclick="loadFiveDayForecast()"
+      style="padding:12px; border:0; border-radius:8px; cursor:pointer;">
+      Search
+    </button>
+  </div>
+
+  <p id="forecastMessage"></p>
+
+  <div id="forecastCards"
+    style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px;">
+  </div>
+</section>
+
+<script>
+async function loadFiveDayForecast() {
+  const city = document.getElementById("forecastCity").value.trim();
+  const message = document.getElementById("forecastMessage");
+  const cards = document.getElementById("forecastCards");
+
+  if (!city) {
+    message.textContent = "Please enter a city name.";
+    return;
+  }
+
+  message.textContent = "Loading forecast...";
+  cards.innerHTML = "";
+
+  try {
+    const geoResponse = await fetch(
+      "https://geocoding-api.open-meteo.com/v1/search?name=" +
+      encodeURIComponent(city) + "&count=1&language=en&format=json"
+    );
+
+    const geoData = await geoResponse.json();
+
+    if (!geoData.results || !geoData.results.length) {
+      message.textContent = "City not found. Try another city.";
+      return;
+    }
+
+    const place = geoData.results[0];
+
+    const weatherResponse = await fetch(
+      `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto`
+    );
+
+    const weather = await weatherResponse.json();
+
+    const icons = {
+      0:"☀️", 1:"🌤️", 2:"⛅", 3:"☁️",
+      45:"🌫️", 48:"🌫️", 51:"🌦️", 53:"🌦️",
+      55:"🌧️", 61:"🌧️", 63:"🌧️", 65:"🌧️",
+      71:"🌨️", 73:"❄️", 75:"❄️",
+      80:"🌦️", 81:"🌧️", 82:"🌧️",
+      95:"⛈️", 96:"⛈️", 99:"⛈️"
+    };
+
+    message.textContent = "5-day forecast for " + place.name;
+
+    weather.daily.time.forEach((date, i) => {
+      const day = new Date(date + "T00:00:00")
+        .toLocaleDateString("en-IN", { weekday: "short" });
+
+      cards.innerHTML += `
+        <div style="background:#26364b; padding:18px 10px; border-radius:12px;">
+          <h3>${day}</h3>
+          <div style="font-size:30px;">${icons[weather.daily.weather_code[i]] || "🌡️"}</div>
+          <p>Max: ${weather.daily.temperature_2m_max[i]}°C</p>
+          <p>Min: ${weather.daily.temperature_2m_min[i]}°C</p>
+        </div>
+      `;
+    });
+
+  } catch (error) {
+    message.textContent = "Unable to load forecast. Please try again.";
+  }
+}
+</script>
+
+
 <footer style="text-align:center; padding:30px 15px; color:#94a3b8; font-size:14px;">
   <p>Designed & Developed by</p>
   <h3 style="color:#ffffff; letter-spacing:1px;">Vivek Kumar</h3>
