@@ -172,3 +172,41 @@ cityInput.addEventListener("keydown", function(event) {
         searchWeather();
     }
 });
+
+
+// ===== WEATHER ALERT SETTINGS =====
+
+const saveAlertBtn = document.getElementById("saveAlertBtn");
+
+if (saveAlertBtn) {
+    saveAlertBtn.addEventListener("click", function () {
+
+        const city = document.getElementById("alertCity").value.trim();
+        const email = document.getElementById("alertEmail").value.trim();
+        const temperature = document.getElementById("temperatureLimit").value.trim();
+        const alertMessage = document.getElementById("alertMessage");
+
+        if (!city || !email || temperature === "") {
+            alertMessage.textContent = "Please fill all fields.";
+            return;
+        }
+
+        if (!document.getElementById("alertEmail").checkValidity()) {
+            alertMessage.textContent = "Please enter a valid email address.";
+            return;
+        }
+
+        const alertSettings = {
+            city: city,
+            email: email,
+            temperature: Number(temperature)
+        };
+
+        localStorage.setItem(
+            "weatherAlertSettings",
+            JSON.stringify(alertSettings)
+        );
+
+        alertMessage.textContent = "Alert settings saved successfully!";
+    });
+}
